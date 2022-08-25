@@ -10,11 +10,14 @@
 <div>
     <h4>Student</h4>
     <hr />
+    @*清單*@
     <dl class="row">
-        <dt class="col-sm-2">
+        <dt class="col-sm-2"> 
+            @*項目標題*@
             @Html.DisplayNameFor(model => model.Student.LastName)
         </dt>
         <dd class="col-sm-10">
+            @*項目描述*@
             @Html.DisplayFor(model => model.Student.LastName)
         </dd>
         <dt class="col-sm-2">
@@ -28,6 +31,28 @@
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Student.EnrollmentDate)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Student.Enrollments)
+        </dt>
+        <dd class="col-sm-10">
+            <table class="table">
+                <tr>
+                    <th>Course Title</th>
+                    <th>Grade</th>
+                </tr>
+                @foreach (var item in Model.Student.Enrollments)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Course.Title)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Grade)
+                        </td>
+                    </tr>
+                }
+            </table>
         </dd>
     </dl>
 </div>
