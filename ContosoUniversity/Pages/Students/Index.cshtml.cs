@@ -2,7 +2,6 @@
 using ContosoUniversity.Models;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using System.Configuration;
 
 namespace ContosoUniversity.Pages.Students
 {
